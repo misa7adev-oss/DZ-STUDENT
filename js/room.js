@@ -5,14 +5,15 @@
 (async()=>{
 const $=i=>document.getElementById(i),root=$("root"),msg=$("msg");
 const S={
-ar:{loginFirst:"سجّل الدخول للدخول إلى الغرفة.",login:"تسجيل الدخول",notFound:"الغرفة غير موجودة.",ended:"انتهت هذه الحصة.",locked:"الغرفة مغلقة حالياً ولا تقبل طلبات جديدة.",full:"الغرفة ممتلئة.",waiting:"تم إرسال طلبك، في انتظار موافقة الأستاذ…",cancel:"إلغاء الطلب",rejected:"تم رفض طلب الانضمام.",kicked:"تم إخراجك من الغرفة من طرف الأستاذ.",unsupported:"متصفحك لا يدعم المكالمات أو الصفحة ليست عبر https. استعمل Chrome أو Safari حديثاً.",startClass:"▶ ابدأ الحصة",teacherOff:"الأستاذ غير متصل حالياً…",camOff:"الكاميرا مغلقة",waitVideo:"جاري الاتصال بالأستاذ…",tapPlay:"اضغط لتشغيل الصوت والصورة",cam:"الكاميرا",mic:"الميكروفون",share:"مشاركة الشاشة",lock:"قفل الغرفة",unlock:"فتح الغرفة",endClass:"إنهاء الحصة",endConfirm:"إنهاء الحصة للجميع؟",allow:"السماح للتلاميذ بالتحدث",copy:"نسخ الرابط",copied:"تم نسخ الرابط",people:"المشاركون",chat:"الدردشة",requests:"طلبات الانضمام",noReq:"لا توجد طلبات.",accept:"قبول",reject:"رفض",mute:"كتم",unmute:"السماح",kick:"طرد",kickConfirm:"طرد هذا التلميذ؟",hand:"رفع اليد",send:"إرسال",type:"اكتب رسالة…",micBlocked:"الأستاذ لا يسمح بالتحدث الآن.",micDenied:"لا يمكن الوصول إلى الميكروفون. تحقق من الصلاحيات.",camDenied:"لا يمكن الوصول إلى الكاميرا.",teacher:"الأستاذ",leave:"مغادرة",code:"الرمز",mutedByT:"تم كتمك من طرف الأستاذ.",screenOn:"الأستاذ يشارك الشاشة"},
-fr:{loginFirst:"Connectez-vous pour entrer dans la salle.",login:"Connexion",notFound:"Salle introuvable.",ended:"Ce cours est terminé.",locked:"La salle est verrouillée.",full:"La salle est pleine.",waiting:"Demande envoyée, en attente de l'accord de l'enseignant…",cancel:"Annuler",rejected:"Votre demande a été refusée.",kicked:"Vous avez été exclu de la salle.",unsupported:"Navigateur non compatible ou page hors https. Utilisez Chrome ou Safari récent.",startClass:"▶ Démarrer le cours",teacherOff:"L'enseignant n'est pas connecté…",camOff:"Caméra éteinte",waitVideo:"Connexion à l'enseignant…",tapPlay:"Touchez pour activer le son et l'image",cam:"Caméra",mic:"Micro",share:"Partager l'écran",lock:"Verrouiller",unlock:"Déverrouiller",endClass:"Terminer le cours",endConfirm:"Terminer le cours pour tous ?",allow:"Autoriser les élèves à parler",copy:"Copier le lien",copied:"Lien copié",people:"Participants",chat:"Discussion",requests:"Demandes",noReq:"Aucune demande.",accept:"Accepter",reject:"Refuser",mute:"Couper",unmute:"Autoriser",kick:"Exclure",kickConfirm:"Exclure cet élève ?",hand:"Lever la main",send:"Envoyer",type:"Écrire un message…",micBlocked:"L'enseignant n'autorise pas la parole.",micDenied:"Micro inaccessible. Vérifiez les permissions.",camDenied:"Caméra inaccessible.",teacher:"Enseignant",leave:"Quitter",code:"Code",mutedByT:"L'enseignant a coupé votre micro.",screenOn:"L'enseignant partage son écran"},
-en:{loginFirst:"Sign in to enter the room.",login:"Sign in",notFound:"Room not found.",ended:"This class has ended.",locked:"The room is locked.",full:"The room is full.",waiting:"Request sent, waiting for the teacher to approve…",cancel:"Cancel",rejected:"Your request was declined.",kicked:"You were removed from the room.",unsupported:"Unsupported browser, or the page is not on https. Use a recent Chrome or Safari.",startClass:"▶ Start class",teacherOff:"The teacher is offline…",camOff:"Camera off",waitVideo:"Connecting to the teacher…",tapPlay:"Tap to enable sound and video",cam:"Camera",mic:"Mic",share:"Share screen",lock:"Lock room",unlock:"Unlock room",endClass:"End class",endConfirm:"End the class for everyone?",allow:"Let students speak",copy:"Copy link",copied:"Link copied",people:"People",chat:"Chat",requests:"Join requests",noReq:"No requests.",accept:"Accept",reject:"Decline",mute:"Mute",unmute:"Allow",kick:"Remove",kickConfirm:"Remove this student?",hand:"Raise hand",send:"Send",type:"Type a message…",micBlocked:"The teacher is not allowing mics right now.",micDenied:"Cannot access the microphone. Check permissions.",camDenied:"Cannot access the camera.",teacher:"Teacher",leave:"Leave",code:"Code",mutedByT:"The teacher muted you.",screenOn:"The teacher is sharing the screen"}};
+ar:{loginFirst:"سجّل الدخول للدخول إلى الغرفة.",login:"تسجيل الدخول",notFound:"الغرفة غير موجودة.",ended:"انتهت هذه الحصة.",locked:"الغرفة مغلقة حالياً ولا تقبل طلبات جديدة.",full:"الغرفة ممتلئة.",waiting:"تم إرسال طلبك، في انتظار موافقة الأستاذ…",cancel:"إلغاء الطلب",rejected:"تم رفض طلب الانضمام.",kicked:"تم إخراجك من الغرفة من طرف الأستاذ.",unsupported:"متصفحك لا يدعم المكالمات أو الصفحة ليست عبر https. استعمل Chrome أو Safari حديثاً.",startClass:"▶ ابدأ الحصة",teacherOff:"الأستاذ غير متصل حالياً…",camOff:"الكاميرا مغلقة",waitVideo:"جاري الاتصال بالأستاذ…",tapPlay:"اضغط لتشغيل الصوت والصورة",cam:"الكاميرا",mic:"الميكروفون",share:"مشاركة الشاشة",lock:"قفل الغرفة",unlock:"فتح الغرفة",endClass:"إنهاء الحصة",endConfirm:"إنهاء الحصة للجميع؟",allow:"السماح للتلاميذ بالتحدث",copy:"نسخ الرابط",copied:"تم نسخ الرابط",people:"المشاركون",chat:"الدردشة",requests:"طلبات الانضمام",noReq:"لا توجد طلبات.",accept:"قبول",reject:"رفض",mute:"كتم",unmute:"السماح",kick:"طرد",kickConfirm:"طرد هذا التلميذ؟",hand:"رفع اليد",send:"إرسال",type:"اكتب رسالة…",micBlocked:"الأستاذ لا يسمح بالتحدث الآن.",micDenied:"لا يمكن الوصول إلى الميكروفون. تحقق من الصلاحيات.",camDenied:"لا يمكن الوصول إلى الكاميرا.",teacher:"الأستاذ",leave:"مغادرة",code:"الرمز",mutedByT:"تم كتمك من طرف الأستاذ.",screenOn:"الأستاذ يشارك الشاشة",fullscreen:"ملء الشاشة",chatMute:"منع من الكتابة",chatAllow:"السماح بالكتابة",chatLock:"قفل الدردشة للجميع",chatLocked:"الأستاذ أوقف الدردشة.",chatMutedYou:"الأستاذ منعك من الكتابة.",delMsg:"حذف الرسالة",lowerHand:"إنزال اليد",speaker:"صوت الأستاذ",reconnect:"إعادة الاتصال",attendance:"تحميل قائمة الحضور",colName:"الاسم",colJoined:"وقت الدخول",colStatus:"الحالة",present:"متصل",away:"غير متصل"},
+fr:{loginFirst:"Connectez-vous pour entrer dans la salle.",login:"Connexion",notFound:"Salle introuvable.",ended:"Ce cours est terminé.",locked:"La salle est verrouillée.",full:"La salle est pleine.",waiting:"Demande envoyée, en attente de l'accord de l'enseignant…",cancel:"Annuler",rejected:"Votre demande a été refusée.",kicked:"Vous avez été exclu de la salle.",unsupported:"Navigateur non compatible ou page hors https. Utilisez Chrome ou Safari récent.",startClass:"▶ Démarrer le cours",teacherOff:"L'enseignant n'est pas connecté…",camOff:"Caméra éteinte",waitVideo:"Connexion à l'enseignant…",tapPlay:"Touchez pour activer le son et l'image",cam:"Caméra",mic:"Micro",share:"Partager l'écran",lock:"Verrouiller",unlock:"Déverrouiller",endClass:"Terminer le cours",endConfirm:"Terminer le cours pour tous ?",allow:"Autoriser les élèves à parler",copy:"Copier le lien",copied:"Lien copié",people:"Participants",chat:"Discussion",requests:"Demandes",noReq:"Aucune demande.",accept:"Accepter",reject:"Refuser",mute:"Couper",unmute:"Autoriser",kick:"Exclure",kickConfirm:"Exclure cet élève ?",hand:"Lever la main",send:"Envoyer",type:"Écrire un message…",micBlocked:"L'enseignant n'autorise pas la parole.",micDenied:"Micro inaccessible. Vérifiez les permissions.",camDenied:"Caméra inaccessible.",teacher:"Enseignant",leave:"Quitter",code:"Code",mutedByT:"L'enseignant a coupé votre micro.",screenOn:"L'enseignant partage son écran",fullscreen:"Plein écran",chatMute:"Interdire d'écrire",chatAllow:"Autoriser à écrire",chatLock:"Verrouiller la discussion",chatLocked:"L'enseignant a désactivé la discussion.",chatMutedYou:"L'enseignant vous a interdit d'écrire.",delMsg:"Supprimer le message",lowerHand:"Baisser la main",speaker:"Son de l'enseignant",reconnect:"Reconnecter",attendance:"Télécharger la liste de présence",colName:"Nom",colJoined:"Heure d'entrée",colStatus:"Statut",present:"connecté",away:"hors ligne"},
+en:{loginFirst:"Sign in to enter the room.",login:"Sign in",notFound:"Room not found.",ended:"This class has ended.",locked:"The room is locked.",full:"The room is full.",waiting:"Request sent, waiting for the teacher to approve…",cancel:"Cancel",rejected:"Your request was declined.",kicked:"You were removed from the room.",unsupported:"Unsupported browser, or the page is not on https. Use a recent Chrome or Safari.",startClass:"▶ Start class",teacherOff:"The teacher is offline…",camOff:"Camera off",waitVideo:"Connecting to the teacher…",tapPlay:"Tap to enable sound and video",cam:"Camera",mic:"Mic",share:"Share screen",lock:"Lock room",unlock:"Unlock room",endClass:"End class",endConfirm:"End the class for everyone?",allow:"Let students speak",copy:"Copy link",copied:"Link copied",people:"People",chat:"Chat",requests:"Join requests",noReq:"No requests.",accept:"Accept",reject:"Decline",mute:"Mute",unmute:"Allow",kick:"Remove",kickConfirm:"Remove this student?",hand:"Raise hand",send:"Send",type:"Type a message…",micBlocked:"The teacher is not allowing mics right now.",micDenied:"Cannot access the microphone. Check permissions.",camDenied:"Cannot access the camera.",teacher:"Teacher",leave:"Leave",code:"Code",mutedByT:"The teacher muted you.",screenOn:"The teacher is sharing the screen",fullscreen:"Fullscreen",chatMute:"Block from chat",chatAllow:"Allow chat",chatLock:"Lock chat for everyone",chatLocked:"The teacher turned chat off.",chatMutedYou:"The teacher blocked you from chatting.",delMsg:"Delete message",lowerHand:"Lower hand",speaker:"Teacher audio",reconnect:"Reconnect",attendance:"Download attendance list",colName:"Name",colJoined:"Joined at",colStatus:"Status",present:"online",away:"offline"}};
 const s=k=>(S[getLang()]||S.ar)[k]||S.ar[k]||k;
 const rid=(new URLSearchParams(location.search).get("r")||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
 const RP=p=>`rooms/${rid}/${p}`,R=p=>ref(db,RP(p));
 const DEFAULT_ICE=[{urls:["stun:stun.l.google.com:19302","stun:stun1.l.google.com:19302"]}];
-let ICE=DEFAULT_ICE,MAX=12;
+let ICE=DEFAULT_ICE,MAX=12,chatBlocked="",startedAt=0;
+const applyChat=()=>{const i=$("chIn");if(!i)return;i.disabled=!!chatBlocked;i.placeholder=chatBlocked||s("type")};
 const show=h=>{root.innerHTML=`<div class="empty">${h}</div>`};
 const uid8=()=>Math.random().toString(36).slice(2,10);
 const sigSend=(to,m)=>R("signals/"+to).push().set({...m,ts:Date.now()});
@@ -33,25 +34,44 @@ async function init(u){
 
 /* ---------- shared layout / roster / chat ---------- */
 function layout(isT,meta){
- root.innerHTML=`<div class="room"><div class="room-main"><div class="room-head"><h2 id="rTitle"></h2><span class="pill">${s("code")}: <b dir="ltr">${esc(rid)}</b></span><button class="btn ghost sm" id="rCopy">🔗 ${s("copy")}</button><span class="pill" id="rCount"></span></div>
- <div class="stage"><video id="vid" autoplay playsinline ${isT?"muted":""}></video><div class="stage-note" id="stNote"></div><button class="btn" id="tapPlay" hidden>${s("tapPlay")}</button></div><div class="ctrls" id="ctrls"></div></div>
+ root.innerHTML=`<div class="room"><div class="room-main" id="rMain"><div class="room-head"><h2 id="rTitle"></h2><span class="pill">${s("code")}: <b dir="ltr">${esc(rid)}</b></span><span class="pill" id="rTime">⏱ 00:00</span><button class="btn ghost sm" id="rCopy">🔗 ${s("copy")}</button><span class="pill" id="rCount"></span></div>
+ <div class="stage"><video id="vid" autoplay playsinline ${isT?"muted":""}></video><div class="stage-note" id="stNote"></div><button class="btn" id="tapPlay" hidden>${s("tapPlay")}</button><button class="fsbtn" id="fsBtn" title="${s("fullscreen")}" aria-label="${s("fullscreen")}">⛶</button></div><div class="ctrls" id="ctrls"></div></div>
  <aside class="room-side"><div class="tabs"><button class="tab on" data-p="people">👥 ${s("people")}</button><button class="tab" data-p="chat">💬 ${s("chat")}</button></div>
- <div id="pPeople">${isT?`<div id="reqBox"></div>`:""}<div id="roster"></div></div>
+ <div id="pPeople">${isT?`<div id="reqBox"></div><div class="row" style="margin:4px 0"><button class="btn ghost sm" id="bCsv">📥 ${s("attendance")}</button></div>`:""}<div id="roster"></div></div>
  <div id="pChat" hidden><div id="chatBox" class="chatbox"></div><div class="row" style="flex-wrap:nowrap"><input id="chIn" placeholder="${s("type")}" maxlength="300"><button class="btn sm" id="chSend">${s("send")}</button></div></div></aside></div>`;
  $("rTitle").textContent=meta.title||"";
  $("rCopy").onclick=async()=>{const l=location.origin+location.pathname+"?r="+rid;try{await navigator.clipboard.writeText(l);toast(msg,"ok",s("copied"))}catch(e){prompt(s("copy"),l)}};
  document.querySelector(".room-side .tabs").onclick=e=>{const b=e.target.closest("[data-p]");if(!b)return;
   document.querySelectorAll(".room-side .tab").forEach(x=>x.classList.toggle("on",x===b));$("pPeople").hidden=b.dataset.p!=="people";$("pChat").hidden=b.dataset.p!=="chat"};
  $("tapPlay").onclick=()=>{$("vid").play().then(()=>$("tapPlay").hidden=true).catch(()=>{})};
- const send=async()=>{const t=$("chIn").value.trim();if(!t)return;$("chIn").value="";try{await R("chat").push().set({uid:auth.currentUser.uid,name:auth.currentUser.displayName||auth.currentUser.email||"",text:t.slice(0,300),ts:Date.now()})}catch(e){}};
+ // fullscreen: the whole main column goes fullscreen so the controls stay available; iPhone falls back to the native video player
+ const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
+ const toggleFs=()=>{const m=$("rMain");if(fsEl()){(document.exitFullscreen||document.webkitExitFullscreen).call(document);return}
+  const f=m.requestFullscreen||m.webkitRequestFullscreen;if(f){const r=f.call(m);r&&r.catch&&r.catch(()=>{});return}
+  const v=$("vid");if(v.webkitEnterFullscreen)v.webkitEnterFullscreen()};
+ $("fsBtn").onclick=e=>{e.stopPropagation();toggleFs()};$("vid").ondblclick=toggleFs;
+ const fsSync=()=>{const b=$("fsBtn");if(b)b.textContent=fsEl()?"🗗":"⛶"};
+ document.addEventListener("fullscreenchange",fsSync);document.addEventListener("webkitfullscreenchange",fsSync);
+ // class timer
+ const tick=()=>{const el=$("rTime");if(!el)return clearInterval(tm);if(!startedAt){el.textContent="⏱ 00:00";return}
+  const sec=Math.max(0,Math.floor((Date.now()-startedAt)/1000)),h=Math.floor(sec/3600),m=String(Math.floor(sec%3600/60)).padStart(2,"0"),x=String(sec%60).padStart(2,"0");el.textContent="⏱ "+(h?h+":":"")+m+":"+x};
+ const tm=setInterval(tick,1000);tick();
+ if(isT)$("bCsv").onclick=()=>{const mm=window.__members||{};const rows=[[s("colName"),s("colJoined"),s("colStatus")]].concat(Object.values(mm).filter(x=>x&&x.name).map(x=>[x.name,x.joinedAt?new Date(x.joinedAt).toLocaleString():"",x.online?s("present"):s("away")]));
+  const csv="\uFEFF"+rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(",")).join("\n"),a=document.createElement("a");
+  a.href="data:text/csv;charset=utf-8,"+encodeURIComponent(csv);a.download="attendance-"+rid+".csv";document.body.append(a);a.click();a.remove()};
+ const send=async()=>{const t=$("chIn").value.trim();if(!t)return;if(chatBlocked){toast(msg,"err",chatBlocked);return}$("chIn").value="";try{await R("chat").push().set({uid:auth.currentUser.uid,name:auth.currentUser.displayName||auth.currentUser.email||"",text:t.slice(0,300),ts:Date.now()})}catch(e){}};
  $("chSend").onclick=send;$("chIn").onkeydown=e=>{if(e.key==="Enter")send()};
  db.ref(RP("chat")).limitToLast(100).on("child_added",sn=>{const m=sn.val()||{},b=$("chatBox");if(!b)return;
-  const d=document.createElement("div");d.className="cmsg";const n=document.createElement("b");n.textContent=(m.name||"")+": ";d.append(n,document.createTextNode(m.text||""));b.append(d);b.scrollTop=b.scrollHeight})}
+  const d=document.createElement("div");d.className="cmsg";d.dataset.k=sn.key;const n=document.createElement("b");n.textContent=(m.name||"")+": ";d.append(n,document.createTextNode(m.text||""));
+  if(isT){const x=document.createElement("button");x.className="xdel";x.dataset.delmsg=sn.key;x.title=s("delMsg");x.textContent="✕";d.append(x)}
+  b.append(d);b.scrollTop=b.scrollHeight});
+ db.ref(RP("chat")).on("child_removed",sn=>{const b=$("chatBox");if(!b)return;[...b.children].filter(e=>e.dataset.k===sn.key).forEach(e=>e.remove())})}
 function rosterHTML(members,tName,isT){
- const l=Object.entries(members).filter(([k,m])=>m&&m.name);
+ window.__members=members;
+ const l=Object.entries(members).filter(([k,m])=>m&&m.name).sort((a,b)=>(b[1].hand?1:0)-(a[1].hand?1:0));
  $("rCount").textContent=`${l.filter(([k,m])=>m.online).length}/${l.length} 👥`;
- return`<div class="rrow"><span>👨‍🏫 <b>${esc(tName||s("teacher"))}</b></span></div>`+l.map(([k,m])=>`<div class="rrow"><span>${m.online?"🟢":"⚪"} ${esc(m.name)}</span><span class="rstate">${m.hand?"✋":""}${m.muted?"🔇":""}</span>
- ${isT?`<span class="ract"><button class="btn ghost sm" data-mute="${esc(k)}" title="${m.muted?s("unmute"):s("mute")}">${m.muted?"🔊":"🔇"}</button><button class="btn ghost sm" data-kick="${esc(k)}" title="${s("kick")}">🚪</button></span>`:""}</div>`).join("")}
+ return`<div class="rrow"><span>👨‍🏫 <b>${esc(tName||s("teacher"))}</b></span></div>`+l.map(([k,m])=>`<div class="rrow" data-row="${esc(k)}"><span>${m.online?"🟢":"⚪"} ${esc(m.name)}</span><span class="rstate">${m.hand?"✋":""}${m.muted?"🔇":""}${m.chatMuted?"🚫":""}</span>
+ ${isT?`<span class="ract">${m.hand?`<button class="btn ghost sm" data-lower="${esc(k)}" title="${s("lowerHand")}">👇</button>`:""}<button class="btn ghost sm" data-mute="${esc(k)}" title="${m.muted?s("unmute"):s("mute")}">${m.muted?"🔊":"🔇"}</button><button class="btn ghost sm" data-cmute="${esc(k)}" title="${m.chatMuted?s("chatAllow"):s("chatMute")}">${m.chatMuted?"💬":"🚫"}</button><button class="btn ghost sm" data-kick="${esc(k)}" title="${s("kick")}">🚪</button></span>`:""}</div>`).join("")}
 
 /* ================= STUDENT ================= */
 async function student(u,meta,name){
@@ -75,14 +95,17 @@ async function student(u,meta,name){
   let pc=null,rs=null,sid="",pending=[],remoteSet=false,aTr=null,micTrack=null,gone=false;
   const vid=$("vid"),note=t=>{$("stNote").textContent=t||"";$("stNote").hidden=!t};
   note(s("waitVideo"));
+  let wl=null;const lockScreen=async()=>{try{wl=await navigator.wakeLock.request("screen")}catch(e){}};
+  if(navigator.wakeLock){lockScreen();document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&!gone)lockScreen()})}
+  const chatState=()=>{chatBlocked=m0.chatMuted?s("chatMutedYou"):(meta2.chatOff?s("chatLocked"):"");applyChat()};let meta2=meta;
   // presence
   const online=R("members/"+me+"/online"),hand=R("members/"+me+"/hand");
   online.set(true);online.onDisconnect().set(false);hand.onDisconnect().set(false);
-  const leaveAll=txt=>{gone=true;closePc();micStop();[R("members"),R("meta"),R("signals/"+me)].forEach(r=>r.off());try{online.onDisconnect().cancel();hand.onDisconnect().cancel()}catch(e){}show(txt)};
+  const leaveAll=txt=>{gone=true;try{wl&&wl.release()}catch(e){}chatBlocked="";closePc();micStop();[R("members"),R("meta"),R("signals/"+me)].forEach(r=>r.off());try{online.onDisconnect().cancel();hand.onDisconnect().cancel()}catch(e){}show(txt)};
   // controls
   const ctrl=()=>{const blocked=m0.muted||!allowMics;$("ctrls").innerHTML=`<button class="cbtn${micTrack?" on":""}${blocked?" dis":""}" id="bMic" title="${s("mic")}">${micTrack?"🎤":"🔇"}</button>
-   <button class="cbtn${m0.hand?" on":""}" id="bHand" title="${s("hand")}">✋</button><a class="btn ghost sm" href="classroom.html" id="bLeave">${s("leave")}</a>`;
-   $("bMic").onclick=micToggle;$("bHand").onclick=()=>hand.set(!m0.hand);$("bLeave").onclick=()=>{online.set(false)}};
+   <button class="cbtn${m0.hand?" on":""}" id="bHand" title="${s("hand")}">✋</button><button class="cbtn${vid.muted?"":" on"}" id="bSpk" title="${s("speaker")}">${vid.muted?"🔈":"🔊"}</button><button class="cbtn" id="bRe" title="${s("reconnect")}">🔄</button><a class="btn ghost sm" href="classroom.html" id="bLeave">${s("leave")}</a>`;
+   $("bMic").onclick=micToggle;$("bHand").onclick=()=>hand.set(!m0.hand);$("bSpk").onclick=()=>{vid.muted=!vid.muted;ctrl()};$("bRe").onclick=async()=>{closePc();note(s("waitVideo"));await online.set(false);setTimeout(()=>online.set(true),700)};$("bLeave").onclick=()=>{online.set(false)}};
   async function micToggle(){
    if(micTrack){micStop();return}
    if(m0.muted||!allowMics)return toast(msg,"err",s("micBlocked"));
@@ -104,12 +127,12 @@ async function student(u,meta,name){
    try{if(sg.type==="offer")await onOffer(sg);else if(sg.type==="ice"&&sg.sid===sid){remoteSet&&pc?pc.addIceCandidate(sg.data).catch(()=>{}):pending.push(sg.data)}}catch(e){console.warn(e)}});
   // room state
   R("meta").on("value",x=>{const m=x.val();if(!m||gone)return;if(m.status==="ended")return leaveAll(s("ended"));
-   tName=m.teacherName;allowMics=m.allowMics!==false;if(!allowMics&&micTrack)micStop();ctrl();
+   tName=m.teacherName;meta2=m;startedAt=m.startedAt||0;chatState();allowMics=m.allowMics!==false;if(!allowMics&&micTrack)micStop();ctrl();
    if(!m.teacherOnline)note(s("teacherOff"));else if(!rs||!rs.getTracks().length)note(s("waitVideo"));else if(m.screen)note(""); 
    else if(m.cam===false)note(s("camOff"));else note("")});
   R("members").on("value",x=>{members=x.val()||{};if(gone)return;
    if(!members[me]||!members[me].name){read(RP("kicked/"+me)).then(k=>{if(!gone)leaveAll(k?s("kicked"):s("rejected"))}).catch(()=>{});return}
-   const was=m0.muted;m0=members[me];if(m0.muted&&micTrack){micStop();toast(msg,"err",s("mutedByT"))}ctrl();
+   m0=members[me];chatState();if(m0.muted&&micTrack){micStop();toast(msg,"err",s("mutedByT"))}ctrl();
    $("roster").innerHTML=rosterHTML(members,tName,false)});
   ctrl();
  }
@@ -118,8 +141,8 @@ async function student(u,meta,name){
 /* ================= TEACHER ================= */
 async function teacher(u,meta,name){
  const me=u.uid;layout(true,meta);
- let started=false,ctx=null,gainT=null,micOn=true,camTrack=null,screenTrack=null,curVideo=null,members={},reqs={},allow=meta.allowMics!==false,locked=!!meta.locked,ended=false;
- const pcs={},mix={gain:{},src:{},dest:{},el:{}};
+ let chatOff=!!meta.chatOff,started=false,ctx=null,gainT=null,micOn=true,camTrack=null,screenTrack=null,curVideo=null,members={},reqs={},allow=meta.allowMics!==false,locked=!!meta.locked,ended=false;
+ const pcs={},mix={gain:{},src:{},dest:{},el:{},an:{}};
  const upd=o=>merge(RP("meta"),o),vid=$("vid"),note=t=>{$("stNote").innerHTML=t||"";$("stNote").hidden=!t};
  if(meta.status==="ended")return show(s("ended"));
  note(`<button class="btn" id="go">${s("startClass")}</button>`);$("go").onclick=start;
@@ -128,9 +151,9 @@ async function teacher(u,meta,name){
  function addDest(uid){const d=ctx.createMediaStreamDestination();mix.dest[uid]=d;gainT.connect(d);for(const o in mix.gain)if(o!==uid)mix.gain[o].connect(d);return d}
  function addSource(uid,stream){dropSource(uid);
   const el=new Audio();el.muted=true;el.srcObject=stream;el.play&&el.play().catch(()=>{});mix.el[uid]=el;   // Chrome needs the stream attached to a media element for WebAudio to receive data
-  const src=ctx.createMediaStreamSource(stream),g=ctx.createGain();g.gain.value=mutedNow(uid)?0:1;src.connect(g);mix.src[uid]=src;mix.gain[uid]=g;
+  const src=ctx.createMediaStreamSource(stream),g=ctx.createGain();g.gain.value=mutedNow(uid)?0:1;src.connect(g);mix.src[uid]=src;mix.gain[uid]=g;try{const an=ctx.createAnalyser();an.fftSize=256;src.connect(an);mix.an[uid]=an}catch(e){}
   for(const o in mix.dest)if(o!==uid)g.connect(mix.dest[o]);g.connect(ctx.destination)}
- function dropSource(uid){try{mix.gain[uid]&&mix.gain[uid].disconnect();mix.src[uid]&&mix.src[uid].disconnect()}catch(e){}if(mix.el[uid]){mix.el[uid].srcObject=null}delete mix.gain[uid];delete mix.src[uid];delete mix.el[uid]}
+ function dropSource(uid){try{mix.gain[uid]&&mix.gain[uid].disconnect();mix.src[uid]&&mix.src[uid].disconnect()}catch(e){}if(mix.el[uid]){mix.el[uid].srcObject=null}delete mix.gain[uid];delete mix.src[uid];delete mix.el[uid];delete mix.an[uid]}
  const mutedNow=uid=>!allow||(members[uid]&&members[uid].muted);
  const applyMutes=()=>{for(const uid in mix.gain)mix.gain[uid].gain.value=mutedNow(uid)?0:1};
 
@@ -164,11 +187,12 @@ async function teacher(u,meta,name){
  function ctrl(){if(!started)return;const sh=!!(navigator.mediaDevices.getDisplayMedia);
   $("ctrls").innerHTML=`<button class="cbtn${camTrack?" on":""}" id="bCam" title="${s("cam")}">${camTrack?"🎥":"📷"}</button><button class="cbtn${micOn?" on":""}" id="bMic" title="${s("mic")}">${micOn?"🎤":"🔇"}</button>
   ${sh?`<button class="cbtn${screenTrack?" on":""}" id="bShare" title="${s("share")}">🖥️</button>`:""}<button class="cbtn${allow?" on":""}" id="bAllow" title="${s("allow")}">🗣️</button>
-  <button class="cbtn${locked?" on":""}" id="bLock" title="${locked?s("unlock"):s("lock")}">${locked?"🔒":"🔓"}</button><button class="btn sm" id="bEnd" style="background:var(--red)">${s("endClass")}</button>`;
+  <button class="cbtn${chatOff?"":" on"}" id="bChat" title="${s("chatLock")}">${chatOff?"🚫":"💬"}</button><button class="cbtn${locked?" on":""}" id="bLock" title="${locked?s("unlock"):s("lock")}">${locked?"🔒":"🔓"}</button><button class="btn sm" id="bEnd" style="background:var(--red)">${s("endClass")}</button>`;
   $("bCam").onclick=()=>camTrack?camOff():camOn();$("bMic").onclick=()=>{micOn=!micOn;gainT.gain.value=micOn?1:0;upd({mic:micOn});ctrl()};
   if(sh)$("bShare").onclick=()=>screenTrack?shareOff():shareOn();
   $("bAllow").onclick=()=>{allow=!allow;applyMutes();upd({allowMics:allow});ctrl()};
   $("bLock").onclick=()=>{locked=!locked;upd({locked});ctrl()};
+  $("bChat").onclick=()=>{chatOff=!chatOff;upd({chatOff});ctrl()};
   $("bEnd").onclick=endClass}
  async function endClass(){if(!confirm(s("endConfirm")))return;ended=true;await upd({status:"ended",teacherOnline:false});
   Object.keys(pcs).forEach(closeP);[camTrack,screenTrack].forEach(t=>t&&t.stop());try{ctx.close()}catch(e){}
@@ -181,9 +205,14 @@ async function teacher(u,meta,name){
   try{const ms=await navigator.mediaDevices.getUserMedia({audio:micConstraints});ctx.createMediaStreamSource(ms).connect(gainT)}catch(e){micOn=false;toast(msg,"err",s("micDenied"))}
   await camOn();
   await del(RP("signals/"+me)).catch(()=>{});
-  await upd({status:"open",teacherOnline:true,teacherName:name,cam:!!camTrack,mic:micOn,screen:false,allowMics:allow,locked});
+  startedAt=meta.startedAt||Date.now();
+  await upd({status:"open",startedAt,chatOff,teacherOnline:true,teacherName:name,cam:!!camTrack,mic:micOn,screen:false,allowMics:allow,locked});
   R("meta/teacherOnline").onDisconnect().set(false);
   ctrl();
+  // speaking indicator (teacher side only) + hard chat moderation
+  setInterval(()=>{const buf=new Uint8Array(256);for(const uid in mix.an){try{mix.an[uid].getByteTimeDomainData(buf)}catch(e){continue}let mx=0;for(let i=0;i<buf.length;i++){const v=Math.abs(buf[i]-128);if(v>mx)mx=v}
+   const el=[...document.querySelectorAll("[data-row]")].find(e=>e.dataset.row===uid);if(el)el.classList.toggle("speaking",mx>8&&!mutedNow(uid))}},250);
+  db.ref(RP("chat")).limitToLast(100).on("child_added",sn=>{const m=sn.val();if(m&&m.uid!==me&&(chatOff||(members[m.uid]&&members[m.uid].chatMuted)))del(RP("chat/"+sn.key)).catch(()=>{})});
   R("requests").on("value",x=>{reqs=x.val()||{};drawReqs()});
   R("members").on("value",x=>{members=x.val()||{};drawRoster();applyMutes();
    Object.entries(members).forEach(([uid,m])=>{if(!m||!m.name)return;if(m.online&&!pcs[uid])connect(uid).catch(e=>console.warn(e));if(!m.online&&pcs[uid])closeP(uid)});
@@ -195,6 +224,9 @@ async function teacher(u,meta,name){
   try{
    if(el=g("data-acc")){const k=el.dataset.acc;if(Object.values(members).filter(m=>m&&m.name).length>=MAX)return toast(msg,"err",s("full"));
     await write(RP("members/"+k),{name:reqs[k].name,muted:false,hand:false,online:false,joinedAt:Date.now()});await del(RP("requests/"+k))}
+   else if(el=g("data-lower")){await merge(RP("members/"+el.dataset.lower),{hand:false})}
+   else if(el=g("data-cmute")){const k=el.dataset.cmute;await merge(RP("members/"+k),{chatMuted:!members[k].chatMuted})}
+   else if(el=g("data-delmsg")){await del(RP("chat/"+el.dataset.delmsg))}
    else if(el=g("data-rej")){await del(RP("requests/"+el.dataset.rej))}
    else if(el=g("data-mute")){const k=el.dataset.mute;await merge(RP("members/"+k),{muted:!members[k].muted})}
    else if(el=g("data-kick")){if(!confirm(s("kickConfirm")))return;const k=el.dataset.kick;await write(RP("kicked/"+k),true);await del(RP("members/"+k));closeP(k)}
