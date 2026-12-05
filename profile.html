@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Profile — DZ Student</title><meta name="description" content="DZ Student — Profile">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"></head>
+<body ><main class="container"><div id="msg" class="msg" hidden role="status"></div><h2 id="hi"></h2><form class="form" id="pf" style="margin:16px 0"><input name="displayName" required minlength="2" placeholder="Name"><select name="universityId"></select><input name="specialtyId" placeholder="Specialty ID">
+<select name="academicYear"><option value="">Year</option><option>L1</option><option>L2</option><option>L3</option><option>M1</option><option>M2</option></select>
+<select name="semester"><option value="">Semester</option><option>S1</option><option>S2</option></select><select name="lang"><option>ar</option><option>fr</option><option>en</option></select>
+<label>Photo <input type="file" name="photo" accept="image/*"></label><button class="btn">Save</button></form>
+<h3>Quiz progress</h3><p id="results"></p><h3>Notifications</h3><div class="grid" id="notes"></div><h3>Announcements</h3><div class="grid" id="ann"></div></main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script><script src="js/core.js"></script><script src="js/dashboard.js"></script></body></html>

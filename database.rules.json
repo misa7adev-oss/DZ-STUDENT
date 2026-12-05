@@ -1,0 +1,268 @@
+{
+ "rules": {
+  ".read": false,
+  ".write": false,
+  "universities": {
+   ".indexOn": [
+    "published",
+    "subjectId",
+    "universityId",
+    "facultyId",
+    "departmentId",
+    "specialtyId"
+   ],
+   ".read": "(auth!=null && root.child('users').child(auth.uid).child('role').val()==='admin') || (query.orderByChild==='published' && query.equalTo===true)",
+   "$id": {
+    ".read": "data.child('published').val()===true || (auth!=null && root.child('users').child(auth.uid).child('role').val()==='admin')",
+    ".write": "(auth!=null && root.child('users').child(auth.uid).child('role').val()==='admin')",
+    ".validate": "newData.child('name').hasChildren() && newData.child('published').isBoolean()"
+   }
+  },
+  "faculties": {
+   ".indexOn": [
+    "published",
+    "subjectId",
+    "universityId",
+    "facultyId",
+    "departmentId",
+    "specialtyId"
+   ],
+   ".read": "(auth!=null && root.child('users').child(auth.uid).child('role').val()==='admin') || (query.orderByChild==='published' && query.equalTo===true)",
+   "$id": {
+    ".read": "data.child('published').val()===true || (auth!=null && root.child('users').child(auth.uid).child('role').val()==='admin')",
+    ".write": "(auth!=null && root.child('users').child(auth.uid).child('role').val()==='admin')"
+   }
+  },
+  "departments": {
+   ".indexOn": [
+    "published",
+    "subjectId",
+    "universityId",
+    "facultyId",
+    "departmentId",
+    "specialtyId"
+   ],
+   ".read": "(auth!=null && root.child('users').child(auth.uid).child('role').val()==='admin') || (query.orderByChild==='published' && query.equalTo===true)",
+   "$id": {
+    ".read": "data.child('published').val()===true || (auth!=null && root.child('users').child(auth.uid).child('role').val()==='admin')",
+    ".write": "(auth!=null && root.child('users').child(auth.uid).child('role').val()==='admin')"
+   }
+  },
+  "specialties": {
+   ".indexOn": [
+    "published",
+    "subjectId",
+    "universityId",
+    "facultyId",
+    "departmentId",
+    "specialtyId"
+   ],
+   ".read": "(auth!=null && root.child('users').child(auth.uid).child('role').val()==='admin') || (query.orderByChild==='published' && query.equalTo===true)",
+   "$id": {
+    ".read": "data.child('published').val()===true || (auth!=null && root.child('users').child(auth.uid).child('role').val()==='admin')",
+    ".write": "(auth!=null && root.child('users').child(auth.uid).child('role').val()==='admin')"
+   }
+  },
+  "subjects": {
+   ".indexOn": [
+    "published",
+    "subjectId",
+    "universityId",
+    "facultyId",
+    "departmentId",
+    "specialtyId"
+   ],
+   ".read": "(auth!=null && root.child('users').child(auth.uid).child('role').val()==='admin') || (query.orderByChild==='published' && query.equalTo===true)",
+   "$id": {
+    ".read": "data.child('published').val()===true || (auth!=null && root.child('users').child(auth.uid).child('role').val()==='admin')",
+    ".write": "(auth!=null && root.child('users').child(auth.uid).child('role').val()==='admin')"
+   }
+  },
+  "quizzes": {
+   ".indexOn": [
+    "published",
+    "subjectId",
+    "universityId",
+    "facultyId",
+    "departmentId",
+    "specialtyId"
+   ],
+   ".read": "(auth!=null && root.child('users').child(auth.uid).child('role').val()==='admin') || (query.orderByChild==='published' && query.equalTo===true)",
+   "$id": {
+    ".read": "data.child('published').val()===true || (auth!=null && root.child('users').child(auth.uid).child('role').val()==='admin')",
+    ".write": "(auth!=null && root.child('users').child(auth.uid).child('role').val()==='admin')"
+   }
+  },
+  "resources": {
+   ".indexOn": [
+    "published",
+    "subjectId",
+    "universityId",
+    "facultyId",
+    "departmentId",
+    "specialtyId"
+   ],
+   ".read": "(auth!=null && root.child('users').child(auth.uid).child('role').val()==='admin') || (query.orderByChild==='published' && query.equalTo===true)",
+   "$id": {
+    ".read": "data.child('published').val()===true || (auth!=null && root.child('users').child(auth.uid).child('role').val()==='admin') || data.child('authorId').val()===auth.uid",
+    ".write": "(auth!=null && root.child('users').child(auth.uid).child('role').val()==='admin') || (auth!=null && !data.exists() && newData.child('authorId').val()===auth.uid && newData.child('published').val()===false) || (data.child('authorId').val()===auth.uid && data.child('published').val()===false && newData.child('published').val()===false)",
+    "downloads": {
+     ".write": "auth!=null && newData.isNumber() && newData.val()===(data.val()||0)+1"
+    }
+   }
+  },
+  "publicStats": {
+   ".read": true,
+   ".write": "(auth!=null && root.child('users').child(auth.uid).child('role').val()==='admin')"
+  },
+  "announcements": {
+   ".read": true,
+   ".write": "(auth!=null && root.child('users').child(auth.uid).child('role').val()==='admin')"
+  },
+  "settings": {
+   ".read": true,
+   ".write": "(auth!=null && root.child('users').child(auth.uid).child('role').val()==='admin')"
+  },
+  "users": {
+   ".read": "(auth!=null && root.child('users').child(auth.uid).child('role').val()==='admin')",
+   "$uid": {
+    ".read": "auth.uid===$uid || (auth!=null && root.child('users').child(auth.uid).child('role').val()==='admin')",
+    ".write": "auth.uid===$uid || (auth!=null && root.child('users').child(auth.uid).child('role').val()==='admin')",
+    "role": {
+     ".validate": "newData.val()===data.val() || (!data.exists() && newData.val()==='student') || (auth!=null && root.child('users').child(auth.uid).child('role').val()==='admin')"
+    },
+    "plan": {
+     ".validate": "(auth!=null && root.child('users').child(auth.uid).child('role').val()==='admin')"
+    },
+    ".validate": "newData.child('displayName').isString() && newData.child('displayName').val().length<=80"
+   },
+   ".indexOn": [
+    "email"
+   ]
+  },
+  "favorites": {
+   "$uid": {
+    ".read": "auth.uid===$uid",
+    ".write": "auth.uid===$uid"
+   }
+  },
+  "notifications": {
+   "$uid": {
+    ".read": "auth.uid===$uid",
+    ".write": "auth.uid===$uid || (auth!=null && root.child('users').child(auth.uid).child('role').val()==='admin')"
+   }
+  },
+  "quizResults": {
+   "$uid": {
+    ".read": "auth.uid===$uid || (auth!=null && root.child('users').child(auth.uid).child('role').val()==='admin')",
+    "$rid": {
+     ".write": "auth.uid===$uid && !data.exists()",
+     ".validate": "newData.child('score').isNumber() && newData.child('total').isNumber() && newData.child('score').val()<=newData.child('total').val()"
+    }
+   }
+  },
+  "ratings": {
+   "$rid": {
+    ".read": true,
+    "$uid": {
+     ".write": "auth.uid===$uid",
+     ".validate": "newData.isNumber() && newData.val()>=1 && newData.val()<=5"
+    }
+   }
+  },
+  "reports": {
+   ".read": "(auth!=null && root.child('users').child(auth.uid).child('role').val()==='admin')",
+   "$id": {
+    ".write": "(auth!=null && root.child('users').child(auth.uid).child('role').val()==='admin') || (auth!=null && !data.exists() && newData.child('reporterId').val()===auth.uid)"
+   }
+  },
+  "activityLogs": {
+   ".read": "(auth!=null && root.child('users').child(auth.uid).child('role').val()==='admin')",
+   ".write": "(auth!=null && root.child('users').child(auth.uid).child('role').val()==='admin')"
+  },
+  "schools": {
+   ".read": "(auth!=null && root.child('users').child(auth.uid).child('role').val()==='admin')",
+   ".write": "(auth!=null && root.child('users').child(auth.uid).child('role').val()==='admin')",
+   "$type": {
+    "$wilaya": {
+     ".read": true,
+     "$id": {
+      ".validate": "newData.child('name').hasChildren()"
+     }
+    }
+   }
+  },
+  "schoolCounts": {
+   ".read": true,
+   ".write": "(auth!=null && root.child('users').child(auth.uid).child('role').val()==='admin')"
+  },
+  "bacVideos": {
+   ".read": true,
+   ".write": "(auth!=null && root.child('users').child(auth.uid).child('role').val()==='admin')"
+  },
+  "docs": {
+   ".read": true,
+   ".write": "(auth!=null && root.child('users').child(auth.uid).child('role').val()==='admin')"
+  },
+  "rooms": {
+   ".read": "(auth!=null && root.child('users').child(auth.uid).child('role').val()==='admin')",
+   "$room": {
+    ".read": "(auth!=null && root.child('users').child(auth.uid).child('role').val()==='admin')",
+    ".write": "(auth!=null && root.child('users').child(auth.uid).child('role').val()==='admin')",
+    "meta": {
+     ".read": "auth!=null",
+     ".write": "auth!=null && ((!data.exists() && newData.child('teacherUid').val()===auth.uid && ((root.child('users').child(auth.uid).child('role').val()==='teacher') || (auth!=null && root.child('users').child(auth.uid).child('role').val()==='admin'))) || data.child('teacherUid').val()===auth.uid)",
+     ".validate": "newData.hasChildren(['teacherUid','title','status'])"
+    },
+    "members": {
+     ".read": "(auth!=null && root.child('rooms').child($room).child('meta').child('teacherUid').val()===auth.uid) || (auth!=null && root.child('rooms').child($room).child('members').child(auth.uid).child('name').exists())",
+     ".write": "(auth!=null && root.child('rooms').child($room).child('meta').child('teacherUid').val()===auth.uid)",
+     "$uid": {
+      ".read": "auth!=null && auth.uid===$uid",
+      "online": {
+       ".write": "auth!=null && auth.uid===$uid && root.child('rooms').child($room).child('members').child($uid).child('name').exists()"
+      },
+      "hand": {
+       ".write": "auth!=null && auth.uid===$uid && root.child('rooms').child($room).child('members').child($uid).child('name').exists()"
+      }
+     }
+    },
+    "requests": {
+     ".read": "(auth!=null && root.child('rooms').child($room).child('meta').child('teacherUid').val()===auth.uid)",
+     ".write": "(auth!=null && root.child('rooms').child($room).child('meta').child('teacherUid').val()===auth.uid)",
+     "$uid": {
+      ".read": "auth!=null && auth.uid===$uid",
+      ".write": "auth!=null && auth.uid===$uid && !root.child('rooms').child($room).child('kicked').child(auth.uid).exists() && root.child('rooms').child($room).child('meta').child('locked').val()!==true",
+      ".validate": "newData.hasChildren(['name','ts'])"
+     }
+    },
+    "kicked": {
+     ".read": "(auth!=null && root.child('rooms').child($room).child('meta').child('teacherUid').val()===auth.uid)",
+     ".write": "(auth!=null && root.child('rooms').child($room).child('meta').child('teacherUid').val()===auth.uid)",
+     "$uid": {
+      ".read": "auth!=null && auth.uid===$uid"
+     }
+    },
+    "signals": {
+     "$uid": {
+      ".read": "auth!=null && auth.uid===$uid",
+      ".write": "(auth!=null && root.child('rooms').child($room).child('meta').child('teacherUid').val()===auth.uid) || (auth!=null && root.child('rooms').child($room).child('members').child(auth.uid).child('name').exists())"
+     }
+    },
+    "chat": {
+     ".read": "(auth!=null && root.child('rooms').child($room).child('meta').child('teacherUid').val()===auth.uid) || (auth!=null && root.child('rooms').child($room).child('members').child(auth.uid).child('name').exists())",
+     ".write": "(auth!=null && root.child('rooms').child($room).child('meta').child('teacherUid').val()===auth.uid) || (auth!=null && root.child('rooms').child($room).child('members').child(auth.uid).child('name').exists())",
+     ".indexOn": [
+      "ts"
+     ]
+    }
+   }
+  },
+  "teacherRooms": {
+   "$uid": {
+    ".read": "auth!=null && auth.uid===$uid",
+    ".write": "auth!=null && auth.uid===$uid && ((root.child('users').child(auth.uid).child('role').val()==='teacher') || (auth!=null && root.child('users').child(auth.uid).child('role').val()==='admin'))"
+   }
+  }
+ }
+}

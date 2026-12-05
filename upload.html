@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Upload — DZ Student</title><meta name="description" content="DZ Student — Upload">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"></head>
+<body ><main class="container"><div id="msg" class="msg" hidden role="status"></div><form class="form" id="uf"><h2>Upload resource</h2><input name="title" required minlength="3" placeholder="Title"><textarea name="description" placeholder="Description"></textarea>
+<select name="type"><option>lesson</option><option>summary</option><option>td</option><option>tp</option><option>corrected</option><option>exam</option><option>video</option><option>link</option></select>
+<select name="subjectId" required></select><select name="language"><option>ar</option><option>fr</option><option>en</option></select>
+<input type="file" name="file" accept=".pdf,image/*"><input name="url" type="url" placeholder="or external URL"><button class="btn">Upload</button></form></main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script><script src="js/core.js"></script><script src="js/upload.js"></script></body></html>
